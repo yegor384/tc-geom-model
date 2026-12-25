@@ -1,0 +1,55 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[T2A]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[russian]{babel}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{tikz}
+\usepackage{geometry}
+\geometry{margin=2cm}
+
+\usepackage[dvipsnames]{xcolor}
+\usepackage{hyperref}
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue!60!black,
+    citecolor=green!50!black,
+    urlcolor=blue!60!black
+}
+
+\title{Динамико-геометрическая модель для оценки критической температуры сверхпроводников на решётках}
+\author{Е.~Н.~Севостьянов\thanks{Челябинск, Россия. ORCID: \href{https://orcid.org}{0009-0000-7825-3583}; e-mail: \href{mailto:y384@mail.ru}{y384@mail.ru}}}
+\date{Декабрь 2026~г.}
+
+\begin{document}
+\maketitle
+
+\input{sections/00_abstract_intro}
+
+\section*{Раздел 1. Геометрические характеристики кристаллической решётки}
+
+\noindent\textit{Примечание.} В этом разделе вводятся безразмерные геометрические характеристики примитивной ячейки решётки Браве, используемые далее при построении потенциала и модели синхронизации.
+
+\input{sections/01_geom_invariants}
+
+\section*{Раздел 2. Динамическая модель: двухъямный потенциал и порог синхронизации}
+
+\noindent\textit{Примечание.} В этом разделе сформулированы математические утверждения о свойствах компактифицированного двухъямного потенциала, пороге синхронизации в стохастической модели Курамото и мультипликативном ослаблении связи в решётке.
+
+\input{sections/02_theorem1_edwards}
+\input{sections/03_theorem2_fokker_planck}
+\input{sections/04_lemma_multiplicative}
+
+\section*{Раздел 3. Феноменологическое отображение и верификация}
+
+\input{sections/05_phys_mapping}
+\input{sections/06_verification_table}
+\input{sections/07_ablation_holdout}
+\input{sections/08_bcs_scaling}
+
+\input{sections/09_conclusion}
+\input{sections/10_references}
+
+\end{document}

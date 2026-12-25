@@ -1,0 +1,55 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[english]{babel}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{tikz}
+\usepackage{geometry}
+\geometry{margin=2cm}
+
+\usepackage[dvipsnames]{xcolor}
+\usepackage{hyperref}
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue!60!black,
+    citecolor=green!50!black,
+    urlcolor=blue!60!black
+}
+
+\title{Dynamic-Geometric Model for Estimating the Critical Temperature of Lattice Superconductors}
+\author{Egor~N.~Sevostyanov\thanks{Chelyabinsk, Russia. ORCID: \href{https://orcid.org}{0009-0000-7825-3583}; e-mail: \href{mailto:y384@mail.ru}{y384@mail.ru}}}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\input{sections/00_abstract_intro}
+
+\section*{Section 1. Geometric Characteristics of the Crystal Lattice}
+
+\noindent\textit{Note.} This section introduces the dimensionless geometric parameters of the primitive Bravais cell used below to construct the potential and the synchronization model.
+
+\input{sections/01_geom_invariants}
+
+\section*{Section 2. Dynamical Model: Double-Well Potential and Synchronization Threshold}
+
+\noindent\textit{Note.} This section presents mathematical statements on the properties of the compactified double-well potential, the synchronization threshold in the stochastic Kuramoto model, and the multiplicative attenuation of lattice coupling.
+
+\input{sections/02_theorem1_edwards}
+\input{sections/03_theorem2_fokker_planck}
+\input{sections/04_lemma_multiplicative}
+
+\section*{Section 3. Phenomenological Mapping and Verification}
+
+\input{sections/05_phys_mapping}
+\input{sections/06_verification_table}
+\input{sections/07_ablation_holdout}
+\input{sections/08_bcs_scaling}
+
+\input{sections/09_conclusion}
+\input{sections/10_references}
+
+\end{document}

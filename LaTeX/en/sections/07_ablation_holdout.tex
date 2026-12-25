@@ -1,0 +1,43 @@
+\subsubsection*{Contribution of Individual Geometric Factors (Factor-by-Factor Test)}
+
+To verify that the lattice geometry actively governs the predictions, we sequentially disabled each geometric factor in Eq.~\eqref{eq:Tc_final} across the main benchmark set of 40 materials ($T_c^{\text{exp}} \ge 1$~K) and also replaced the cell stiffness factor $H_{\text{geom}}$~\eqref{eq:H_geom} with constant values $4.0$, $6.0$, and $8.0$ (Table~\ref{tab:ablation}).
+
+\input{sections/table_ablation}
+
+As shown in Table~\ref{tab:ablation}:
+\begin{itemize}
+    \item Disabling the stiffness factor $H_{\text{geom}}$ or the connectivity factor $f_{\text{topo}}$~\eqref{eq:f_topo} sharply degrades accuracy: the share of predictions within the $\pm 20\%$ corridor drops from $82.5\%$ to $32.5\text{--}55.0\%$, while the mean relative error rises to $23.2\text{--}36.1\%$.
+    \item Including the interlayer scaling factor $\kappa_{\text{geom}}$~\eqref{eq:kappa_geom} raises the $\pm 20\%$ hit rate from $70.0\%$ to $82.5\%$ and reduces the mean relative error from $16.6\%$ to $14.3\%$, improving agreement for layered and elongated cells ($\text{Hg}$, $\text{Tc}$, $\text{YNi}_2\text{B}_2\text{C}$, $\text{MgB}_2$) while shifting the median only slightly ($0.98 \to 0.96$).
+\end{itemize}
+
+\subsubsection*{Additional Demonstration on Complex and Multi-Atom Structures ($N = 16$)}
+
+The model is formulated for primitive Bravais lattices with a single effective site (and binary systems with a light sublattice inside a simple host frame). To illustrate the behavior of the formula beyond the main benchmark set (this set is not an independent validation sample and serves to probe the boundaries of applicability), we applied Eq.~\eqref{eq:Tc_final} to 16 additional compounds. These include both canonical lattices ($\text{Re}$, $\text{Th}$, $\text{TiN}$, $\text{TaN}$, $\text{VN}$, $\text{Nb}_3\text{Pt}$, $\text{Nb}_3\text{Au}$, $\text{Mo}_3\text{Ir}$, $\text{Ta}_3\text{Sn}$, $\text{MgCNi}_3$, $\text{LaH}_6$, $\text{CeH}_9$) and complex multi-atom clusters and alloys outside the single-site approximation: cubic Laves phases $\text{ZrV}_2$, $\text{HfV}_2$ (24 atoms per C15 cell), dodecaboride $\text{ZrB}_{12}$ (rigid $\text{B}_{12}$ cages), and the disordered solid solution $\text{NbTi}$ (Table~\ref{tab:extra_structures}).
+
+\input{sections/table_extra_structures}
+
+Across this group, the median ratio is $0.84$, $10/16$ ($62.5\%$) compounds fall within the $\pm 20\%$ corridor, and the mean relative error is $20.6\%$ (compared to $42.1\%$ for the McMillan formula evaluated on the same tabulated inputs $\Theta_D$, $\lambda$, and $\mu^*$). Ten compounds ($\text{Re}$, $\text{Th}$, $\text{TaN}$, $\text{VN}$, $\text{Nb}_3\text{Pt}$, $\text{Nb}_3\text{Au}$, $\text{Mo}_3\text{Ir}$, $\text{Ta}_3\text{Sn}$, $\text{LaH}_6$, $\text{CeH}_9$) lie within $\pm 20\%$; outliers include $\text{TiN}$ ($1.28$), the disordered solid solution $\text{NbTi}$ ($0.64$), antiperovskite $\text{MgCNi}_3$ ($0.73$), and multi-atom cage structures $\text{ZrB}_{12}$ ($0.67$), $\text{ZrV}_2$ ($0.52$), and $\text{HfV}_2$ ($0.56$), where reduction to a single effective site systematically underestimates $T_c$.
+
+\subsubsection*{Isotope Effect Test}
+
+An additional test of the reduced oscillator mass $\mu_{\text{eff}}$~\eqref{eq:eta_q} is provided by calculating the isotope-effect exponent $\alpha = -\ln(T_{c2}/T_{c1})/\ln(M_2/M_1)$ under isotopic substitution $M_1 \to M_2$ ($\Theta_D \propto \mu_{\text{eff}}^{-1/2}$, Table~\ref{tab:isotope}).
+
+\input{sections/table_isotope}
+
+The model reproduces the exponent $\alpha$ for elemental metals ($\text{Pb}$), magnesium diboride ($\text{MgB}_2$), and superhydrides ($\text{H}_3\text{S}$, $\text{LaH}_{10}$), but overestimates it for $\text{Nb}_3\text{Sn}$ ($0.350$ versus the experimental $0.080$ \cite{DevlinCorenzwit1960}). In A15 compounds, this well-known suppression of the isotope shift arises from a lattice structural instability at $T_m \approx 45$~K and sharp features in the electronic density of states \cite{LabbeFriedel1966, Testardi1975}, which lie outside simple harmonic Debye scaling $\Theta_D \propto \mu_{\text{eff}}^{-1/2}$.
+
+\subsubsection*{Summary Statistics, Sensitivity, and Error Analysis}
+
+We summarize the performance of Eq.~\eqref{eq:Tc_final} across the benchmark set and assess its sensitivity to input parameters:
+
+\begin{itemize}
+    \item \textbf{Accuracy on the main benchmark set:} Across 40 superconductors spanning $T_c^{\text{exp}}$ from $1.08$~K to $250$~K, the median ratio $T_c^{\text{mod}}/T_c^{\text{exp}}$ is $0.96$; $33$ of $40$ materials ($82.5\%$) fall within the $\pm 20\%$ corridor with a mean relative error of $14.3\%$. The largest deviations in the main set occur for $\text{La}$ ($0.42$), $\text{Tl}$ ($0.48$), $\text{PdH}$ ($0.58$), and $\text{Mo}_3\text{Os}$ ($0.66$).
+    \item \textbf{Robustness to a priori discrete parameters:} Varying the Coulomb pseudopotential $\mu^* \in \{0.10,\; 0.13,\; 0.16\}$ keeps the mean relative error stable ($16.6\%$, $14.3\%$, and $16.5\%$, respectively, with an optimum at the standard $\mu^* = 0.13$). Similarly, varying the exponent $p \in \{0.25,\; 0.50,\; 1.00\}$ in $\kappa_{\text{geom}} = \min(1, (L_{\text{2D}}/h_\perp)^p)$ holds the mean error within a narrow range ($15.0\%$, $14.3\%$, and $15.8\%$). Choosing alternative HCP coordination parameters ($Z_{\text{coord}} = 12, N_F = 12$ instead of the primitive hexagonal cell $Z_{\text{coord}} = 8, N_F = 8$) yields a median of $0.91$ and a mean error of $17.0\%$.
+    \item \textbf{Sensitivity to input uncertainties:} A $\pm 10\%$ uncertainty in the tabulated Debye temperature $\Theta_D$ propagates linearly into $T_c^{\text{mod}}$ ($\pm 10\%$), whereas varying $\lambda$ by $\pm 10\%$ changes $T_c^{\text{mod}}$ by $\pm(14\text{--}19)\%$ (due to deformation saturation on the Edwards curve). The resulting spread is comparable to the intrinsic uncertainty of tabulated literature inputs.
+    \item \textbf{Origin of residuals and limits of the single-site approximation:} Neglected $O(\varepsilon_1 \varepsilon_2)$ cross terms in the coupling-attenuation Lemma (Section~2), a fixed Coulomb pseudopotential $\mu^* = 0.13$ (whereas values $\mu^* \approx 0.06\text{--}0.08$ are reported in the literature for $\text{La}$ and $\text{PdH}$ \cite{Carbotte1990}), and the single-site Gram matrix approximation for vanadium-based A15 compounds ($\text{V}_3\text{Si}$, $\text{V}_3\text{Ga}$), clathrate $\text{YH}_9$, and multi-atom cages (Table~\ref{tab:extra_structures}) account for the remaining discrepancies.
+\end{itemize}
+
+\subsubsection*{Use as a Fast Analytical Screening Filter}
+
+Evaluating $T_c$ via the explicit formula~\eqref{eq:Tc_final} takes a fraction of a millisecond and requires no numerical integration of the Eliashberg spectral function \cite{AllenDynes1975}. Combined with zero-threshold rejection of non-superconducting metals ($\lambda_{\text{eff}} \le 0 \implies T_c = 0$), the formula provides a fast analytical filter for primary screening of candidate superconductors from crystallographic and phonon parameters.
+

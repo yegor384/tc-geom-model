@@ -1,0 +1,58 @@
+\subsection*{Synchronization Threshold in the Stochastic Kuramoto Model}
+
+\textbf{Theorem 2.} Consider an ensemble of $N$ phase oscillators $\theta_i(t) \in [0, 2\pi)$ ($i = 1, \dots, N$) in the mean-field approximation, governed by the system of stochastic differential equations
+\begin{equation}\label{eq:kuramoto_sde}
+\frac{d\theta_i}{dt} = \Omega + \frac{K}{N}\sum_{j=1}^{N} \sin(\theta_j - \theta_i) + \eta_i(t),
+\end{equation}
+where $\Omega \in \mathbb{R}$ is the common natural frequency, $K \ge 0$ is the pairwise coupling strength, and $\eta_i(t)$ are independent Gaussian white noises of intensity $D > 0$ with zero mean and correlator $\langle \eta_i(t)\eta_j(t') \rangle = 2D\,\delta_{ij}\,\delta(t - t')$. Then, in the thermodynamic limit ($N \to \infty$), the incoherent uniform stationary state $\rho_0(\psi) = \frac{1}{2\pi}$ (with Kuramoto order parameter $r = 0$) is linearly asymptotically stable for $K < K_c$ and loses stability above the critical Kuramoto threshold
+\begin{equation}\label{eq:Kc_2D}
+K_c = 2D.
+\end{equation}
+
+\textbf{Proof.}
+\begin{enumerate}
+    \item \textit{Fokker--Planck equation:} Passing to phase deviations from the mean rhythm, $\psi_i(t) = \theta_i(t) - \Omega t$, eliminates the uniform drift at frequency $\Omega$. Define the complex Kuramoto order parameter:
+    \[
+    r(t) e^{i\Phi(t)} = \frac{1}{N} \sum_{j=1}^{N} e^{i\psi_j(t)}, \qquad r(t) \in [0, 1].
+    \]
+    The interaction sum in~\eqref{eq:kuramoto_sde} then reduces to the mean field:
+    \[
+    \frac{1}{N} \sum_{j=1}^{N} \sin(\psi_j - \psi_i) =
+    \operatorname{Im}\!\left(e^{-i\psi_i} \cdot \frac{1}{N}\sum_{j=1}^{N} e^{i\psi_j}\right) =
+    r(t) \sin(\Phi(t) - \psi_i).
+    \]
+    In the thermodynamic limit $N \to \infty$, the evolution of the single-particle probability density $\rho(\psi, t)$ subject to periodicity $\rho(\psi + 2\pi, t) = \rho(\psi, t)$ and normalization $\int_0^{2\pi} \rho(\psi, t)\,d\psi = 1$ obeys the nonlinear Fokker--Planck equation \cite{Risken1996} (the Sakaguchi--Kuramoto equation \cite{Kuramoto1975, Sakaguchi1988, Strogatz2000}):
+    \[
+    \frac{\partial \rho}{\partial t} = -\frac{\partial}{\partial \psi}\Bigl[K r(t) \sin(\Phi(t) - \psi)\,\rho\Bigr] + D\frac{\partial^2 \rho}{\partial \psi^2}, \qquad
+    r(t) e^{i\Phi(t)} = \int_0^{2\pi} e^{i\psi} \rho(\psi, t)\,d\psi.
+    \]
+
+    \item \textit{Linearization and Fourier expansion:} The incoherent distribution $\rho_0(\psi) = \frac{1}{2\pi}$ yields $r = 0$ and is an exact stationary solution. Introduce a small perturbation $\rho(\psi, t) = \frac{1}{2\pi} + \varepsilon\,\delta\rho(\psi, t)$ ($\varepsilon \ll 1$, $\int_0^{2\pi} \delta\rho\,d\psi = 0$) and expand it in Fourier harmonics:
+    \[
+    \delta\rho(\psi, t) = \sum_{n=1}^{\infty} \bigl(c_n(t) e^{in\psi} + c_n^*(t) e^{-in\psi}\bigr), \qquad
+    c_n(t) = \frac{1}{2\pi}\int_0^{2\pi} \delta\rho(\psi, t) e^{-in\psi}\,d\psi.
+    \]
+    By orthogonality of harmonics on $[0, 2\pi]$, the perturbation of the order parameter depends solely on the first harmonic ($n = 1$):
+    \[
+    \delta(r e^{i\Phi}) = \int_0^{2\pi} e^{i\psi}\,\delta\rho(\psi, t)\,d\psi = 2\pi c_1^*(t).
+    \]
+    Retaining terms of order $O(\varepsilon)$ and using $\sin(\Phi - \psi) = \frac{1}{2i}(e^{i\Phi}e^{-i\psi} - e^{-i\Phi}e^{i\psi})$, we obtain the linearized evolution equation:
+    \[
+    \frac{\partial (\delta\rho)}{\partial t} = -\frac{K}{2\pi}\frac{\partial}{\partial \psi}\Bigl[\delta r\,\sin(\Phi - \psi)\Bigr] + D\frac{\partial^2 (\delta\rho)}{\partial \psi^2} =
+    \frac{K}{2}\bigl(c_1(t)e^{i\psi} + c_1^*(t)e^{-i\psi}\bigr) + D\frac{\partial^2 (\delta\rho)}{\partial \psi^2}.
+    \]
+
+    \item \textit{Spectrum of the linearized operator and bifurcation:} Substituting the Fourier series into the linearized equation and equating coefficients of the independent harmonics $e^{in\psi}$ ($n \ge 1$) yields an infinite decoupled system of linear ordinary differential equations for the Fourier modes:
+    \[
+    \frac{dc_1}{dt} = \left(\frac{K}{2} - D\right) c_1(t), \qquad
+    \frac{dc_n}{dt} = -D n^2 c_n(t) \quad (n \ge 2).
+    \]
+    The eigenvalues of the linearized operator are $\mu_1 = \frac{K}{2} - D$ and $\mu_n = -D n^2 < 0$ for all $n \ge 2$. All higher modes ($n \ge 2$) decay exponentially for any $D > 0$, while the stability of $\rho_0$ is governed entirely by the sign of $\mu_1$:
+    \begin{itemize}
+        \item for $K < 2D$, we have $\mu_1 < 0$, all perturbations decay, and the state $r = 0$ is asymptotically stable;
+        \item for $K > 2D$, we have $\mu_1 > 0$, the first harmonic grows exponentially, and coherent synchronization ($r > 0$) emerges.
+    \end{itemize}
+    Thus, the critical Kuramoto threshold is $K_c = 2D$, reproducing the classical result of Strogatz and Mirollo \cite{StrogatzMirollo1991}. \qquad $\blacksquare$
+\end{enumerate}
+
+\textbf{Remark on the mean-field approximation and finite lattice coordination.} Theorem~2 is proved for a complete interaction graph (mean-field limit), whereas in a real crystal lattice each oscillator interacts with a finite number of neighbors ($Z_{\text{coord}} \in [4, 12]$). Rigorous spectral analysis on bounded-degree graphs replaces $K_c = 2D$ with a bound depending on the spectral radius of the adjacency matrix \cite{Arenas2008, Rodrigues2016}. In this work, the transition from a complete graph to a three-dimensional crystal lattice is modeled phenomenologically: the effective coupling $K$ is attenuated by the topological connectivity factor $f_{\text{topo}} = 1 - 2/N_F$ from Definition~3~\eqref{eq:f_topo}, which accounts for the finite number of faces of the Voronoi polyhedron and vanishes in the one-dimensional limit ($N_F = 2$), consistent with the Landau--Peierls (Mermin--Wagner) theorem on the absence of long-range order in one-dimensional systems at $T > 0$ \cite{Landau1937, MerminWagner1966}.

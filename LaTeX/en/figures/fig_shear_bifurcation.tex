@@ -1,0 +1,70 @@
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=1.0, >=stealth]
+
+% Cell parameters
+\def\h{0.5}      % half-height
+\def\w{0.5}      % half-width
+\def\s{0.4}      % top shift (deformation parameter)
+
+% --- Left configuration (leftward shift, -x_min) ---
+\def\cxL{-2.6}
+\draw[thick] (\cxL-\w, -\h) -- (\cxL+\w, -\h) --
+             (\cxL+\w-\s, \h) -- (\cxL-\w-\s, \h) -- cycle;
+\draw[->, thin, gray!80!black] (\cxL, \h+0.18) -- (\cxL-\s, \h+0.18) node[midway, above, font=\scriptsize] {$-u$};
+\foreach \px/\py in {\cxL-\w/-\h, \cxL+\w/-\h, \cxL+\w-\s/\h, \cxL-\w-\s/\h}
+    \filldraw[fill=white, thick] (\px, \py) circle (2.2pt);
+
+% --- Middle configuration (undeformed cell, x = 0) ---
+\def\cxM{0.0}
+\draw[thick, dashed, gray!70!black] (\cxM-\w, -\h) -- (\cxM+\w, -\h) --
+             (\cxM+\w, \h) -- (\cxM-\w, \h) -- cycle;
+\foreach \px/\py in {\cxM-\w/-\h, \cxM+\w/-\h, \cxM+\w/\h, \cxM-\w/\h}
+    \filldraw[fill=white, thick] (\px, \py) circle (2.2pt);
+
+% --- Right configuration (rightward shift, +x_min) ---
+\def\cxR{2.6}
+\draw[thick] (\cxR-\w, -\h) -- (\cxR+\w, -\h) --
+             (\cxR+\w+\s, \h) -- (\cxR-\w+\s, \h) -- cycle;
+\draw[->, thin, gray!80!black] (\cxR, \h+0.18) -- (\cxR+\s, \h+0.18) node[midway, above, font=\scriptsize] {$+u$};
+\foreach \px/\py in {\cxR-\w/-\h, \cxR+\w/-\h, \cxR+\w+\s/\h, \cxR-\w+\s/\h}
+    \filldraw[fill=white, thick] (\px, \py) circle (2.2pt);
+
+% --- Double-well potential F(x) ---
+\draw[very thick, domain=-2.15:2.15, samples=200, smooth, variable=\x]
+    plot ({1.8385*\x},
+          {1.5*(-(\x)*(\x) + 0.25*(\x)*(\x)*(\x)*(\x)) - 3.5});
+
+% Extremum coordinates
+\coordinate (WL) at (-2.6, -5.0);
+\coordinate (W0) at (0, -3.5);
+\coordinate (WR) at (2.6, -5.0);
+
+% --- Dotted correspondence lines ---
+\draw[dotted, thick, gray] (\cxL, -\h-0.15) -- (WL);
+\draw[dotted, thick, gray] (\cxM, -\h-0.15) -- (W0);
+\draw[dotted, thick, gray] (\cxR, -\h-0.15) -- (WR);
+
+% --- Ball illustration (black-and-white standard) ---
+% Black ball in the right well (localization at T < Tc)
+\filldraw[fill=black, draw=black] (2.6, -4.82) circle (3.2pt);
+\draw[<->, black, thick] (2.22, -4.78) -- (2.98, -4.78);
+\node[below, font=\scriptsize] at (2.6, -5.02) {$T < T_c$};
+
+% White (hollow) ball above the barrier (hopping at T > Tc)
+\filldraw[fill=white, draw=black, thick] (-1.2, -3.15) circle (3.2pt);
+\draw[->, black, thick, dashed] (-1.0, -3.15) to[out=20, in=160] (1.1, -3.15);
+\node[above, font=\scriptsize] at (0.0, -2.92) {$T > T_c$};
+
+% --- Axes and ticks ---
+\draw[->] (-4.3, -5.5) -- (4.3, -5.5) node[right] {$x$};
+\draw[->] (-4.3, -5.5) -- (-4.3, -1.2) node[above] {$F(x)$};
+
+\draw (-2.6, -5.42) -- (-2.6, -5.58) node[below, font=\small] {$-x_{\min}$};
+\draw (0.0, -5.42) -- (0.0, -5.58) node[below, font=\small] {$0$};
+\draw (2.6, -5.42) -- (2.6, -5.58) node[below, font=\small] {$+x_{\min}$};
+
+\end{tikzpicture}
+\caption{Mechanical analogy of the model: illustrative effective potential energy profile $F(x)$ for the shear vibrational mode of a close-packed lattice plane (top diagrams indicate directions of dynamic displacement). At high temperature ($T > T_c$, open circle), the system passes freely across both wells over the central barrier ($x = 0$) without a stable oscillation phase. Upon cooling ($T < T_c$, solid circle), thermal energy is insufficient for barrier crossing: the cell oscillates within a single well, and neighboring oscillators synchronize in phase (Kuramoto model).}
+\label{fig:shear_bifurcation}
+\end{figure}

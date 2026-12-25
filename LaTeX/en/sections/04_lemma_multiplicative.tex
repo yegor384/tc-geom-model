@@ -1,0 +1,48 @@
+\subsection*{Multiplicative Structure of the Effective Coupling Strength}
+
+\textbf{Lemma.} Let the effective pairwise coupling strength $K \ge 0$ in the Kuramoto phase model~\eqref{eq:kuramoto_sde} be a function of five parameters, $K = K(\Omega_0, g_{\text{eff}}, H_{\text{geom}}, \kappa_{\text{geom}}, f_{\text{topo}})$, determined solely by the characteristic vibrational frequency scale $\Omega_0 > 0$, the dimensionless pairing strength $g_{\text{eff}} \ge 0$, the geometric lattice stiffness factor $H_{\text{geom}} > 0$~\eqref{eq:H_geom}, and the coupling-attenuation factors $\kappa_{\text{geom}} \in (0, 1]$~\eqref{eq:kappa_geom} and $f_{\text{topo}} \in [0, 1)$~\eqref{eq:f_topo}. Assume that:
+\begin{enumerate}
+    \item the dependence of $K$ on the dimensionless arguments is smooth, and coupling vanishes ($K = 0$) in the absence of pairing ($g_{\text{eff}} = 0$);
+    \item in the isotropic three-dimensional limit ($\kappa_{\text{geom}} = 1$, $f_{\text{topo}} \to 1$) at weak pairing ($g_{\text{eff}} \ll 1$), the coupling strength is proportional to the lattice stiffness: $K_0 = C_0 \, \Omega_0 \, g_{\text{eff}} \, H_{\text{geom}}$ ($C_0 > 0$);
+    \item small deviations from isotropic connectivity, $\varepsilon_1 = 1 - \kappa_{\text{geom}} \ll 1$ and $\varepsilon_2 = 1 - f_{\text{topo}} \ll 1$, contribute equally in relative magnitude to coupling suppression at first order while preserving $K \to 0$ at the boundaries $\kappa_{\text{geom}} \to 0$ and $f_{\text{topo}} \to 0$.
+\end{enumerate}
+Then, to first order in the attenuation parameters, the effective coupling strength admits a factorized (multiplicative) representation:
+\begin{equation}\label{eq:K_mult}
+K = \Omega_0 \, g_{\text{eff}} \, H_{\text{geom}} \, \kappa_{\text{geom}} \, f_{\text{topo}},
+\end{equation}
+up to the choice of units for the dimensionless parameter $g_{\text{eff}}$ (i.e., up to the rescaling $g_{\text{eff}} \mapsto C_0 g_{\text{eff}}$).
+
+\textbf{Proof.}
+\begin{enumerate}
+    \item \textit{Factoring out the frequency scale:} In the phase dynamics equation~\eqref{eq:kuramoto_sde}, the left-hand side $d\theta_i/dt$ has dimensions of frequency ($\text{T}^{-1}$) and $\sin(\theta_j - \theta_i)$ is dimensionless, so $K$ also has dimensions of frequency. Among the five arguments, only $\Omega_0$ carries dimensions of frequency while the remaining four are dimensionless. Under a rescaling of time ($\Omega_0 \mapsto \alpha \Omega_0$ for any $\alpha > 0$), $K$ transforms identically ($K \mapsto \alpha K$); hence the ratio $K / \Omega_0$ is independent of $\Omega_0$ and depends only on the four dimensionless arguments:
+    \[
+    K = \Omega_0 \, \Psi(g_{\text{eff}}, H_{\text{geom}}, \kappa_{\text{geom}}, f_{\text{topo}}),
+    \]
+    where $\Psi$ is a smooth dimensionless function of its arguments.
+
+    \item \textit{Expansion around the isotropic three-dimensional limit:} Introduce the small deviations $\varepsilon_1 = 1 - \kappa_{\text{geom}}$ and $\varepsilon_2 = 1 - f_{\text{topo}}$. We expand in the three small parameters $(g_{\text{eff}}, \varepsilon_1, \varepsilon_2)$ around $(0, 0, 0)$, corresponding to the weak-pairing regime ($g_{\text{eff}} \ll 1$) and slight deviations from isotropic connectivity ($\kappa_{\text{geom}}, f_{\text{topo}} \approx 1$) considered in the Lemma. Here the stiffness factor $H_{\text{geom}} > 0$ acts as a fixed parameter of a given lattice and factors out as a common prefactor.
+
+    Since $\Psi = 0$ at $g_{\text{eff}} = 0$, the expansion of $\Psi$ for $g_{\text{eff}} \ll 1$ begins with the linear term:
+    \[
+    \Psi(g_{\text{eff}}, H_{\text{geom}}, \kappa_{\text{geom}}, f_{\text{topo}}) =
+    g_{\text{eff}} \, \Phi(H_{\text{geom}}, \kappa_{\text{geom}}, f_{\text{topo}}) + O(g_{\text{eff}}^2),
+    \]
+    where $\Phi \equiv \left.\frac{\partial \Psi}{\partial g_{\text{eff}}}\right|_{g_{\text{eff}} = 0}$. Expanding the smooth function $\Phi(H_{\text{geom}}, 1 - \varepsilon_1, 1 - \varepsilon_2)$ to first order in $\varepsilon_1$ and $\varepsilon_2$ gives
+    \[
+    \Phi(H_{\text{geom}}, 1 - \varepsilon_1, 1 - \varepsilon_2) =
+    \Phi_0 - \left.\frac{\partial \Phi}{\partial \kappa_{\text{geom}}}\right|_{(1,1)} \varepsilon_1 -
+    \left.\frac{\partial \Phi}{\partial f_{\text{topo}}}\right|_{(1,1)} \varepsilon_2 + O(\varepsilon_1^2 + \varepsilon_2^2),
+    \]
+    where $\Phi_0 \equiv \Phi(H_{\text{geom}}, 1, 1) = C_0 H_{\text{geom}}$ by the second assumption. By the third assumption, both attenuation channels have unit relative sensitivity, $\frac{1}{\Phi_0}\frac{\partial \Phi}{\partial \kappa_{\text{geom}}} = \frac{1}{\Phi_0}\frac{\partial \Phi}{\partial f_{\text{topo}}} = 1$, so that
+    \[
+    \Phi(H_{\text{geom}}, 1 - \varepsilon_1, 1 - \varepsilon_2) = C_0 H_{\text{geom}} \bigl(1 - \varepsilon_1 - \varepsilon_2 + O(\varepsilon_1^2 + \varepsilon_2^2)\bigr).
+    \]
+    Compare the linear bracket $(1 - \varepsilon_1 - \varepsilon_2)$ with the product of the attenuation factors:
+    \[
+    \kappa_{\text{geom}} f_{\text{topo}} = (1 - \varepsilon_1)(1 - \varepsilon_2) = 1 - \varepsilon_1 - \varepsilon_2 + \varepsilon_1 \varepsilon_2.
+    \]
+    The two expressions agree up to the quadratic cross term $O(\varepsilon_1 \varepsilon_2)$, while the multiplicative form $\kappa_{\text{geom}} f_{\text{topo}}$ automatically satisfies the physical boundary conditions of vanishing at $\kappa_{\text{geom}} = 0$ ($\varepsilon_1 = 1$) and $f_{\text{topo}} = 0$ ($\varepsilon_2 = 1$). Replacing $(1 - \varepsilon_1 - \varepsilon_2)$ by $\kappa_{\text{geom}} f_{\text{topo}}$ and rescaling $C_0 g_{\text{eff}} \to g_{\text{eff}}$ (which fixes the normalization of the dimensionless pairing parameter), we arrive at Eq.~\eqref{eq:K_mult}. \qquad $\blacksquare$
+\end{enumerate}
+
+\textbf{Remark on mapping to physical quantities.} Section~3 shows how the frequency scale $\Omega_0$ and the dimensionless parameter $g_{\text{eff}}$ are expressed in terms of the Debye temperature $\Theta_D$, the effective pairing constant $\lambda_{\text{eff}}$, the quantum zero-point correction, and the stiffness factor $H_{\text{geom}}$, while substituting~\eqref{eq:K_mult} into the critical Kuramoto threshold $K_c = 2D$~\eqref{eq:Kc_2D} yields an explicit formula for the critical temperature $T_c$.
+

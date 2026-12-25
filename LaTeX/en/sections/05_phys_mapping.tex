@@ -1,0 +1,88 @@
+\subsection*{Mapping to Physical Parameters of a Superconductor}
+
+To apply the results of Section~2 to real crystals, we connect the dimensionless parameters of the model to tabulated material properties: the electron--phonon coupling constant $\lambda$, Coulomb pseudopotential $\mu^*$, spin-fluctuation contribution $\mu_{\text{sf}}$, Debye temperature $\Theta_D$, reduced vibrational mass $\mu_{\text{eff}}$, and unit-cell metric $G$. The mapping proceeds in four steps.
+
+\subsubsection*{Effective Pairing Constant and Well Depth}
+
+In phonon-mediated superconductivity, the effective attractive interaction between electrons is governed by the balance between the electron--phonon attraction $\lambda$, the screened Coulomb repulsion \cite{MorelAnderson1962} (fixed at the standard value $\mu^* = 0.13$ \cite{McMillan1968, AllenDynes1975}), and paramagnetic spin fluctuations $\mu_{\text{sf}} \ge 0$ \cite{BerkSchrieffer1966, RietschelWinter1979} (nonzero for transition metals such as $\text{Ti}, \text{Ru}, \text{V}$):
+\begin{equation}\label{eq:lambda_eff}
+\lambda_{\text{eff}} \equiv \max(0,\; \lambda - \mu^* - \mu_{\text{sf}}).
+\end{equation}
+For $\lambda \le \mu^* + \mu_{\text{sf}}$, net attraction vanishes ($\lambda_{\text{eff}} = 0$).
+
+\textbf{Modeling Postulate 1 (Potential parameterization).} The close-packed plane parameter $a = a_0 = \sin^2\gamma_0$ from Definition~1~\eqref{eq:a0} is taken as the structural constant of the potential~\eqref{eq:potential} in Theorem~1. The control parameter $\delta$, which governs the splitting of the minimum and the depth of the potential wells, is directly proportional to $\lambda_{\text{eff}}$ and inversely proportional to the lattice stiffness factor $H_{\text{geom}}$~\eqref{eq:H_geom}:
+\begin{equation}\label{eq:delta_xmin}
+\delta = \frac{a_0 \, \lambda_{\text{eff}}}{H_{\text{geom}}}, \qquad
+x_{\min}^2 = \frac{\delta}{2a_0(a_0 + \delta)} = \frac{\lambda_{\text{eff}}}{2\bigl(a_0 H_{\text{geom}} + \lambda_{\text{eff}}\bigr)} < \frac{1}{2a_0},
+\end{equation}
+where the expression for $x_{\min}^2$ follows from Eq.~\eqref{eq:xmin_bound} of Theorem~1 for $\lambda_{\text{eff}} > 0$. A stiffer lattice frame (larger $H_{\text{geom}}$) at the same $\lambda_{\text{eff}}$ reduces both the well depth and the equilibrium displacement $x_{\min}^2$. At $\lambda_{\text{eff}} = 0$, the potential becomes single-well ($x_{\min} = 0$), whereas in the strong-coupling limit ($\lambda_{\text{eff}} \gg a_0 H_{\text{geom}}$), $x_{\min}^2$ approaches its upper bound $(2a_0)^{-1}$.
+
+\subsubsection*{Quantum Zero-Point Motion and the Correction Factor $\eta_q$}
+
+In Section~2, oscillator motion was treated classically; however, for light atoms (such as hydrogen in hydrides), quantum zero-point fluctuations smear out localization within a single well.
+
+Let $k_B$ denote the Boltzmann constant, $\hbar$ the reduced Planck constant, and $L_{\text{2D}} = (\det G_{2\times 2})^{1/4}$ the characteristic in-plane cell size. For elemental metals, the reduced oscillator mass $\mu_{\text{eff}}$ equals the atomic mass $M_{\text{ion}}$, whereas for compounds with $n_i$ light atoms of mass $M_{\text{ion}}$ per formula unit on a host frame of mass $M_{\text{frame}}$, it is given by
+\[
+\mu_{\text{eff}} = \frac{n_i M_{\text{ion}} M_{\text{frame}}}{n_i M_{\text{ion}} + M_{\text{frame}}}.
+\]
+The ratio of the characteristic in-plane zero-point energy $\frac{\hbar^2}{2\,\mu_{\text{eff}}\,L_{\text{2D}}^2}$ to the thermal Debye energy $k_B \Theta_D$ defines the dimensionless quantum parameter
+\[
+\varepsilon_q \equiv \frac{\hbar^2}{2\,\mu_{\text{eff}}\,k_B\,\Theta_D\,L_{\text{2D}}^2}.
+\]
+
+\textbf{Modeling Postulate 2 (Quantum correction).} Suppression of phase coherence due to quantum zero-point motion is described by the factor $\eta_q \in [0, 1)$:
+\begin{equation}\label{eq:eta_q}
+\eta_q \equiv \max(0,\; 1 - \varepsilon_q) = \max\!\left(0,\; 1 - \frac{\hbar^2}{2\,\mu_{\text{eff}}\,k_B\,\Theta_D\,L_{\text{2D}}^2}\right).
+\end{equation}
+For heavy atoms, $\varepsilon_q \sim 10^{-4}\text{--}10^{-3}$ and $\eta_q \approx 1$ (classical regime). For light hydrogen atoms, $\eta_q < 1$ introduces a modest first-order zero-point correction (typically $0.3\text{--}1.5\%$ in hydrides) and governs the sensitivity of $T_c$ under isotopic substitution.
+
+\subsubsection*{Mapping onto the Kuramoto Model Parameters}
+
+We now pass from the dimensionless time $\tau$ of Section~2 to physical time $t$. The characteristic frequency scale in the Lemma~\eqref{eq:K_mult} is given by the Debye frequency $\Omega_0 = \omega_D = k_B \Theta_D / \hbar$.
+
+\textbf{Modeling Postulate 3 (Coupling and noise parameters).}
+\begin{enumerate}
+    \item The dimensionless pairing strength $g_{\text{eff}}$ in the Lemma~\eqref{eq:K_mult} is proportional to the product $\lambda_{\text{eff}} x_{\min}^2 \eta_q$ and normalized by the frame stiffness $H_{\text{geom}}$:
+    \[
+    g_{\text{eff}} = \frac{\lambda_{\text{eff}} \, x_{\min}^2 \, \eta_q}{H_{\text{geom}}}.
+    \]
+    Substituting $\Omega_0 = k_B\Theta_D/\hbar$ and $g_{\text{eff}}$ into Eq.~\eqref{eq:K_mult} cancels the outer factor $H_{\text{geom}}$ (leaving it inside $x_{\min}^2$) and yields the Kuramoto coupling rate with dimensions of frequency:
+    \[
+    K = \frac{k_B \Theta_D}{\hbar} \, \lambda_{\text{eff}} \, x_{\min}^2 \, \eta_q \, \kappa_{\text{geom}} \, f_{\text{topo}},
+    \]
+    where $\kappa_{\text{geom}}$~\eqref{eq:kappa_geom} and $f_{\text{topo}}$~\eqref{eq:f_topo} are the geometric coupling-attenuation factors.
+
+    \item The intensity $D$ of thermal white noise (setting the rate of thermal phase diffusion in Eq.~\eqref{eq:kuramoto_sde} of Theorem~2) is given by the ratio of the thermal energy $k_B T$ to $\hbar$:
+    \begin{equation}\label{eq:D_thermal}
+    D \equiv \frac{k_B T}{\hbar}.
+    \end{equation}
+\end{enumerate}
+
+The corresponding effective pairwise coupling energy $J_{\text{eff}} \equiv \frac{1}{2}\hbar K$ between neighboring cells is
+\begin{equation}\label{eq:J_eff}
+J_{\text{eff}} = \frac{1}{2} k_B \Theta_D \, \lambda_{\text{eff}} \, x_{\min}^2 \, \eta_q \, \kappa_{\text{geom}} \, f_{\text{topo}} =
+\frac{k_B \Theta_D \, \lambda_{\text{eff}}^2}{4\bigl(a_0 H_{\text{geom}} + \lambda_{\text{eff}}\bigr)} \, \eta_q \, \kappa_{\text{geom}} \, f_{\text{topo}}.
+\end{equation}
+
+\subsubsection*{Closed-Form Formula for the Critical Temperature $T_c$}
+
+Phenomenologically, the phase-synchronization temperature of the lattice oscillators is identified with the superconducting critical temperature $T_c$: coherent oscillations of neighboring cells ($r > 0$) establish a unified phonon-exchange rhythm that suppresses phase fluctuations of the superconducting condensate, whereas once thermal noise destroys phase order ($T > T_c$, $r = 0$), long-range phase coherence is lost.
+
+Substituting $K = 2 J_{\text{eff}} / \hbar$ and $D = k_B T / \hbar$ into the critical Kuramoto threshold $K_c = 2D$~\eqref{eq:Kc_2D}, we find the transition condition at $T = T_c$:
+\[
+\frac{2 J_{\text{eff}}}{\hbar} = \frac{2 k_B T_c}{\hbar} \implies k_B T_c = J_{\text{eff}}.
+\]
+This yields a closed-form analytical formula for estimating the superconducting critical temperature:
+\begin{equation}\label{eq:Tc_final}
+T_c = \frac{1}{2} \Theta_D \, \lambda_{\text{eff}} \, x_{\min}^2 \, \eta_q \, \kappa_{\text{geom}} \, f_{\text{topo}} =
+\frac{\Theta_D \, \lambda_{\text{eff}}^2}{4\bigl(a_0 H_{\text{geom}} + \lambda_{\text{eff}}\bigr)} \, \eta_q \, \kappa_{\text{geom}} \, f_{\text{topo}},
+\end{equation}
+where all quantities are evaluated from crystallographic and tabulated material inputs via Eqs.~\eqref{eq:a0}--\eqref{eq:f_topo} and~\eqref{eq:lambda_eff}--\eqref{eq:eta_q}.
+
+\textbf{When superconductivity is suppressed.} Equation~\eqref{eq:Tc_final} directly answers the question posed in the Introduction: even when net phonon-mediated attraction is present ($\lambda_{\text{eff}} > 0$), the transition temperature is driven toward zero ($T_c \to 0$) in four distinct limits:
+\begin{itemize}
+    \item when attraction barely exceeds Coulomb and spin-fluctuation repulsion ($\lambda_{\text{eff}} \to 0^+$);
+    \item under strong layered anisotropy ($h_\perp \gg L_{\text{2D}} \implies \kappa_{\text{geom}} \to 0$);
+    \item when the lattice degenerates into one-dimensional chains ($N_F \to 2 \implies f_{\text{topo}} \to 0$);
+    \item under strong quantum zero-point fluctuations of light atoms ($\eta_q \to 0$).
+\end{itemize}
