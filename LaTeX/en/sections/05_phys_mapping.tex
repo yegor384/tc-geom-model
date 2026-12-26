@@ -19,7 +19,7 @@ where the expression for $x_{\min}^2$ follows from Eq.~\eqref{eq:xmin_bound} of 
 
 \subsubsection*{Quantum Zero-Point Motion and the Correction Factor $\eta_q$}
 
-In Section~2, oscillator motion was treated classically; however, for light atoms (such as hydrogen in hydrides), quantum zero-point fluctuations smear out localization within a single well.
+In Section~2, oscillator motion was treated classically; however, for light atoms (such as hydrogen in hydrides) or very shallow wells, quantum zero-point fluctuations and barrier tunneling smear out localization within a single well ($\tau_{\text{esc}} \gg \omega_{\text{well}}^{-1}$).
 
 Let $k_B$ denote the Boltzmann constant, $\hbar$ the reduced Planck constant, and $L_{\text{2D}} = (\det G_{2\times 2})^{1/4}$ the characteristic in-plane cell size. For elemental metals, the reduced oscillator mass $\mu_{\text{eff}}$ equals the atomic mass $M_{\text{ion}}$, whereas for compounds with $n_i$ light atoms of mass $M_{\text{ion}}$ per formula unit on a host frame of mass $M_{\text{frame}}$, it is given by
 \[
@@ -38,11 +38,11 @@ For heavy atoms, $\varepsilon_q \sim 10^{-4}\text{--}10^{-3}$ and $\eta_q \appro
 
 \subsubsection*{Mapping onto the Kuramoto Model Parameters}
 
-We now pass from the dimensionless time $\tau$ of Section~2 to physical time $t$. The characteristic frequency scale in the Lemma~\eqref{eq:K_mult} is given by the Debye frequency $\Omega_0 = \omega_D = k_B \Theta_D / \hbar$.
+We now pass from the dimensionless time $\tau$ of Section~2 to physical time $t$. The characteristic frequency scale in the Proposition~\eqref{eq:K_mult} is given by the Debye frequency $\Omega_0 = \omega_D = k_B \Theta_D / \hbar$.
 
 \textbf{Modeling Postulate 3 (Coupling and noise parameters).}
 \begin{enumerate}
-    \item The dimensionless pairing strength $g_{\text{eff}}$ in the Lemma~\eqref{eq:K_mult} is proportional to the product $\lambda_{\text{eff}} x_{\min}^2 \eta_q$ and normalized by the frame stiffness $H_{\text{geom}}$:
+    \item The dimensionless pairing strength $g_{\text{eff}}$ in the Proposition~\eqref{eq:K_mult} is proportional to the product $\lambda_{\text{eff}} x_{\min}^2 \eta_q$ and normalized by the frame stiffness $H_{\text{geom}}$:
     \[
     g_{\text{eff}} = \frac{\lambda_{\text{eff}} \, x_{\min}^2 \, \eta_q}{H_{\text{geom}}}.
     \]
@@ -64,22 +64,22 @@ J_{\text{eff}} = \frac{1}{2} k_B \Theta_D \, \lambda_{\text{eff}} \, x_{\min}^2 
 \frac{k_B \Theta_D \, \lambda_{\text{eff}}^2}{4\bigl(a_0 H_{\text{geom}} + \lambda_{\text{eff}}\bigr)} \, \eta_q \, \kappa_{\text{geom}} \, f_{\text{topo}}.
 \end{equation}
 
-\subsubsection*{Closed-Form Formula for the Critical Temperature $T_c$}
+\subsubsection*{Closed-Form Formula for the Mode-Synchronization Temperature $T_c^{\text{mod}}$}
 
-Phenomenologically, the phase-synchronization temperature of the lattice oscillators is identified with the superconducting critical temperature $T_c$: coherent oscillations of neighboring cells ($r > 0$) establish a unified phonon-exchange rhythm that suppresses phase fluctuations of the superconducting condensate, whereas once thermal noise destroys phase order ($T > T_c$, $r = 0$), long-range phase coherence is lost.
+Phenomenologically, the phase-synchronization temperature of the lattice oscillators serves as an estimate $T_c^{\text{mod}}$ of the superconducting critical temperature $T_c$: coherent oscillations of neighboring cells ($r > 0$) establish a unified phonon-exchange rhythm that suppresses phase fluctuations of the superconducting condensate, whereas once thermal noise destroys phase order ($T > T_c^{\text{mod}}$, $r = 0$), long-range phase coherence is lost.
 
-Substituting $K = 2 J_{\text{eff}} / \hbar$ and $D = k_B T / \hbar$ into the critical Kuramoto threshold $K_c = 2D$~\eqref{eq:Kc_2D}, we find the transition condition at $T = T_c$:
+Substituting $K = 2 J_{\text{eff}} / \hbar$ and $D = k_B T / \hbar$ into the critical Kuramoto threshold $K_c = 2D$~\eqref{eq:Kc_2D}, we find the transition condition at $T = T_c^{\text{mod}}$:
 \[
-\frac{2 J_{\text{eff}}}{\hbar} = \frac{2 k_B T_c}{\hbar} \implies k_B T_c = J_{\text{eff}}.
+\frac{2 J_{\text{eff}}}{\hbar} = \frac{2 k_B T_c^{\text{mod}}}{\hbar} \implies k_B T_c^{\text{mod}} = J_{\text{eff}}.
 \]
 This yields a closed-form analytical formula for estimating the superconducting critical temperature:
 \begin{equation}\label{eq:Tc_final}
-T_c = \frac{1}{2} \Theta_D \, \lambda_{\text{eff}} \, x_{\min}^2 \, \eta_q \, \kappa_{\text{geom}} \, f_{\text{topo}} =
+T_c^{\text{mod}} = \frac{1}{2} \Theta_D \, \lambda_{\text{eff}} \, x_{\min}^2 \, \eta_q \, \kappa_{\text{geom}} \, f_{\text{topo}} =
 \frac{\Theta_D \, \lambda_{\text{eff}}^2}{4\bigl(a_0 H_{\text{geom}} + \lambda_{\text{eff}}\bigr)} \, \eta_q \, \kappa_{\text{geom}} \, f_{\text{topo}},
 \end{equation}
 where all quantities are evaluated from crystallographic and tabulated material inputs via Eqs.~\eqref{eq:a0}--\eqref{eq:f_topo} and~\eqref{eq:lambda_eff}--\eqref{eq:eta_q}.
 
-\textbf{When superconductivity is suppressed.} Equation~\eqref{eq:Tc_final} directly answers the question posed in the Introduction: even when net phonon-mediated attraction is present ($\lambda_{\text{eff}} > 0$), the transition temperature is driven toward zero ($T_c \to 0$) in four distinct limits:
+\textbf{When superconductivity is suppressed.} Equation~\eqref{eq:Tc_final} directly answers the question posed in the Introduction: even when net phonon-mediated attraction is present ($\lambda_{\text{eff}} > 0$), the transition temperature is driven toward zero ($T_c^{\text{mod}} \to 0$) in four distinct limits:
 \begin{itemize}
     \item when attraction barely exceeds Coulomb and spin-fluctuation repulsion ($\lambda_{\text{eff}} \to 0^+$);
     \item under strong layered anisotropy ($h_\perp \gg L_{\text{2D}} \implies \kappa_{\text{geom}} \to 0$);

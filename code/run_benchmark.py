@@ -46,4 +46,4 @@ def run_benchmark():
 
 if __name__ == "__main__":
     run_benchmark()
-    input("\nНажмите Enter, чтобы закрыть окно...")
+    # input("\nНажмите Enter, чтобы закрыть окно...")

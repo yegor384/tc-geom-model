@@ -28,33 +28,33 @@ We illustrate the step-by-step application of Eq.~\eqref{eq:Tc_final} for elemen
     \]
     For heavy niobium ions ($\mu_{\text{eff}} = 92.91$~amu, $L_{\text{2D}} = 2.775$~\AA), the zero-point correction~\eqref{eq:eta_q} has $\varepsilon_q \approx 1.2 \times 10^{-4}$, so $\eta_q \approx 0.9999 \approx 1.00$.
 
-    \item \textit{Final estimate of $T_c$:} Substituting all values into Eq.~\eqref{eq:Tc_final} gives
+    \item \textit{Final estimate of $T_c^{\text{mod}}$:} Substituting all values into Eq.~\eqref{eq:Tc_final} gives
     \[
-    T_c = \frac{1}{2} \cdot 275 \cdot 0.91 \cdot 0.0860 \cdot 0.9999 \cdot 1 \cdot \frac{6}{7} = 9.22\text{~K},
+    T_c^{\text{mod}} = \frac{1}{2} \cdot 275 \cdot 0.91 \cdot 0.0860 \cdot 0.9999 \cdot 1 \cdot \frac{6}{7} = 9.22\text{~K},
     \]
-    in close agreement with the experimental critical temperature of niobium, $T_c^{\text{exp}} = 9.25$~K (relative discrepancy below $0.3\%$).
+    in close agreement with the experimental critical temperature of niobium, $T_c = 9.25$~K (relative discrepancy below $0.3\%$).
 \end{enumerate}
 
 \subsubsection*{Main Benchmark Set of 40 Superconductors}
 
-To systematically test the model, we compiled a benchmark set of 40 phonon-mediated superconductors with $T_c^{\text{exp}} \ge 1$~K spanning the major crystallographic classes: elemental metals (BCC, FCC, HCP, BCT, orthorhombic), A15 intermetallics, carbides and nitrides, layered diborides and graphite intercalation compounds, borocarbides, fullerides, and high-pressure hydrides (three non-superconducting noble metals—Cu, Ag, and Au—are placed at the top of Table~\ref{tab:main_bench} as a zero-threshold control and excluded from the summary statistics). All calculations were performed using the unified formula~\eqref{eq:Tc_final} with tabulated values of $\Theta_D$, $\lambda$, $\mu^* = 0.13$, $\mu_{\text{sf}}$, and unit-cell parameters from the literature \cite{AllenDynes1975, Poole2007, Carbotte1990, Drozdov2015, Drozdov2019, Somayazulu2019, Nagamatsu2001, Kittel2005, Pearson1967, Mazin2003}.
+To systematically test the model, we compiled a benchmark set of 40 phonon-mediated superconductors with $T_c \ge 1$~K spanning the major crystallographic classes: elemental metals (BCC, FCC, HCP, BCT, orthorhombic), A15 intermetallics, carbides and nitrides, layered diborides and graphite intercalation compounds, borocarbides, fullerides, and high-pressure hydrides (three non-superconducting noble metals—Cu, Ag, and Au—are placed at the top of Table~\ref{tab:main_bench} as a zero-threshold control and excluded from the summary statistics). All calculations were performed using the unified formula~\eqref{eq:Tc_final} with tabulated values of $\Theta_D$, $\lambda$, $\mu^* = 0.13$, $\mu_{\text{sf}}$, and unit-cell parameters from the literature \cite{AllenDynes1975, Poole2007, Carbotte1990, Drozdov2015, Drozdov2019, Somayazulu2019, Nagamatsu2001, Kittel2005, Pearson1967, Mazin2003}.
 
-For each material, Table~\ref{tab:main_bench} lists the crystal lattice type (or effective host frame defined in Section~1), coordination number $Z_{\text{coord}}$, number of Voronoi cell faces $N_F$, dimensionless geometric parameters ($a_0$, $H_{\text{geom}}$, $\kappa_{\text{geom}}$), phonon inputs ($\Theta_D$ and effective coupling $\lambda_{\text{eff}}$), experimental $T_c^{\text{exp}}$, calculated $T_c^{\text{mod}}$, and, for comparison, the estimate from the McMillan formula $T_c^{\text{McM}}$ (in parentheses). The classical McMillan formula \cite{McMillan1968} relies on the same set of readily available inputs ($\Theta_D$, $\lambda$, and $\mu^* + \mu_{\text{sf}}$), enabling a direct comparison under identical conditions without requiring detailed phonon spectra $\alpha^2 F(\omega)$.
+For each material, Table~\ref{tab:main_bench} lists the crystal lattice type (or effective host frame defined in Section~1), coordination number $Z_{\text{coord}}$, number of Voronoi cell faces $N_F$, dimensionless geometric parameters ($a_0$, $H_{\text{geom}}$, $\kappa_{\text{geom}}$), phonon inputs ($\Theta_D$ and effective coupling $\lambda_{\text{eff}}$), experimental $T_c$, calculated $T_c^{\text{mod}}$, and, for comparison, the estimate from the McMillan formula $T_c^{\text{McM}}$ (in parentheses). The classical McMillan formula \cite{McMillan1968} relies on the same set of readily available inputs ($\Theta_D$, $\lambda$, and $\mu^* + \mu_{\text{sf}}$), enabling a direct comparison under identical conditions without requiring detailed phonon spectra $\alpha^2 F(\omega)$.
 
 \input{sections/table_main_bench}
 
 \subsubsection*{Accuracy Analysis and Role of Geometric Factors}
 
-Comparing the model estimates $T_c^{\text{mod}}$ with experimental values across all 40 superconductors ($T_c^{\text{exp}} \ge 1$~K) demonstrates strong agreement without continuous parameter fitting:
+Comparing the model estimates $T_c^{\text{mod}}$ with experimental values across all 40 superconductors ($T_c \ge 1$~K) demonstrates strong agreement without continuous parameter fitting:
 \begin{itemize}
-    \item the median ratio of calculated to experimental critical temperature is $\operatorname{Me}(T_c^{\text{mod}}/T_c^{\text{exp}}) = 0.96$;
-    \item $33$ out of $40$ compounds ($82.5\%$) fall within the $\pm 20\%$ accuracy corridor ($0.80 \le T_c^{\text{mod}}/T_c^{\text{exp}} \le 1.20$);
+    \item the median ratio of calculated to experimental critical temperature is $\operatorname{Me}(T_c^{\text{mod}}/T_c) = 0.96$;
+    \item $33$ out of $40$ compounds ($82.5\%$) fall within the $\pm 20\%$ accuracy corridor ($0.80 \le T_c^{\text{mod}}/T_c \le 1.20$);
     \item the model spans critical temperatures across two orders of magnitude—from low-temperature elemental metals ($1\text{--}4$~K) and A15 phases ($15\text{--}23$~K) to high-pressure hydrides ($200\text{--}250$~K).
 \end{itemize}
 
 The geometric factors in Eq.~\eqref{eq:Tc_final} capture key physical trends across different structural classes:
 \begin{itemize}
-    \item \textit{Balance of stiffness and coordination:} In cubic A15 phases and nitrides with an effective FCC frame, high coordination and dense 3D connectivity ($f_{\text{topo}} = 0.833$) combine with high Debye temperatures to yield $T_c \sim 10\text{--}24$~K, while the stiffness factor $H_{\text{geom}} = 7.14$ in the denominator of Eq.~\eqref{eq:Tc_final} bounds $x_{\min}^2$ and prevents unphysical overestimation of $T_c$.
+    \item \textit{Balance of stiffness and coordination:} In cubic A15 phases and nitrides with an effective FCC frame, high coordination and dense 3D connectivity ($f_{\text{topo}} = 0.833$) combine with high Debye temperatures to yield $T_c^{\text{mod}} \sim 10\text{--}24$~K, while the stiffness factor $H_{\text{geom}} = 7.14$ in the denominator of Eq.~\eqref{eq:Tc_final} bounds $x_{\min}^2$ and prevents unphysical overestimation of $T_c^{\text{mod}}$.
     \item \textit{Anisotropy and layering:} In layered diborides and intercalates ($\text{MgB}_2, \text{CaC}_6$), elongation along the hexagonal axis lowers the interlayer factor ($\kappa_{\text{geom}} = 0.90\text{--}0.94$), whereas in strongly anisotropic tetragonal and orthorhombic structures ($\text{Ga}, \text{LuNi}_2\text{B}_2\text{C}, \text{YNi}_2\text{B}_2\text{C}$), reduced connectivity ($f_{\text{topo}} = 0.667$) and interlayer attenuation ($\kappa_{\text{geom}} \approx 0.77\text{--}0.82$) offset the lower frame stiffness ($H_{\text{geom}} \approx 2.1\text{--}2.2$).
     \item \textit{Zero-point correction in hydrides:} In superconducting hydrides ($\text{H}_3\text{S}, \text{LaH}_{10}, \text{YH}_6$), the small reduced mass of hydrogen decreases $\eta_q$ by $0.3\text{--}1.5\%$, accounting for zero-point motion of the light sublattice.
 \end{itemize}
