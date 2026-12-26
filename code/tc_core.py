@@ -90,6 +90,15 @@ def get_lattice_geometry(lat_type, alat, blat, dlay):
         "f_topo": f_topo,
     }
 
+def calc_tc_mcm(ThD, lam, mu_sf=0.0, mu_star=0.13):
+    """Оценка критической температуры по классической формуле Макмиллана (К)."""
+    mu_tot = mu_star + mu_sf
+    denom = lam - mu_tot * (1.0 + 0.62 * lam)
+    if denom <= 0.0:
+        return 0.0
+    return (ThD / 1.45) * np.exp(-1.04 * (1.0 + lam) / denom)
+
+
 def calc_tc_pure(lat_type, mu_eff, ThD, alat, blat, dlay, lam, mu_sf=0.0, mu_star=0.13):
     """Беспараметрический расчёт критической температуры Tc (К)."""
     geom = get_lattice_geometry(lat_type, alat, blat, dlay)
@@ -102,7 +111,7 @@ def calc_tc_pure(lat_type, mu_eff, ThD, alat, blat, dlay, lam, mu_sf=0.0, mu_sta
             "delta": 0.0,
             "x_min_sq": 0.0,
             "eta_q": 0.0,
-            "Tc": 0.0,
+            "Tc": 0.0, "Tc_mcm": 0.0,
         }
 
     a0 = geom["a0"]
@@ -124,6 +133,7 @@ def calc_tc_pure(lat_type, mu_eff, ThD, alat, blat, dlay, lam, mu_sf=0.0, mu_sta
         * geom["f_topo"]
     )
     Tc = 0.5 * J_eff_K
+    Tc_mcm = calc_tc_mcm(ThD, lam, mu_sf=mu_sf, mu_star=mu_star)
 
     return {
         **geom,
@@ -131,5 +141,5 @@ def calc_tc_pure(lat_type, mu_eff, ThD, alat, blat, dlay, lam, mu_sf=0.0, mu_sta
         "delta": delta,
         "x_min_sq": x_min_sq,
         "eta_q": eta_q,
-        "Tc": Tc,
+        "Tc": Tc, "Tc_mcm": Tc_mcm,
     }
